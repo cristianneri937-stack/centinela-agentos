@@ -51,6 +51,12 @@
           "faceIDPermission": "Face ID confirma que eres tú antes de abrir CENTINELA."
         }
       ]
-    ]
+    ],
+    "owner": "cristianneri",
+    "extra": {
+      "eas": {
+        "projectId": "c5b99019-7abb-4ecb-a9b7-99dfddec608d"
+      }
+    }
   }
 }
