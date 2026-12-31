@@ -1,0 +1,73 @@
+Running on iPhone 17 Pro - iOS 26.5 - 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F
+ > Flow 1-recorrido
+Run flow when "Entrar con Face ID" is visible...
+Run flow when "Entrar con Face ID" is visible... SKIPPED
+Assert that "Sube los archivos" is visible... COMPLETED
+Assert that "Sube los archivos" is visible... COMPLETED
+Tap on "Ya quedó"... COMPLETED
+Assert that "Activa la transferencia" is visible... COMPLETED
+Take screenshot 10-hoy-paso2... COMPLETED
+Tap on "Vender"... COMPLETED
+Assert that ".*Empieza regalando.*" is visible... COMPLETED
+Take screenshot 11-vender... COMPLETED
+Tap on id: oferta-fonda... COMPLETED
+Assert that "Mandar por WhatsApp" is visible... COMPLETED
+Take screenshot 12-oferta-fonda... COMPLETED
+Tap on "Enseñar código"... COMPLETED
+Assert that "Apunta con la cámara de tu teléfono" is visible... COMPLETED
+Take screenshot 13-codigo... COMPLETED
+Tap on id: cerrar... COMPLETED
+Tap on id: cerrar... COMPLETED
+Tap on id: oferta-paquete... COMPLETED
+Take screenshot 14-oferta-paquete... COMPLETED
+Tap on id: cerrar... COMPLETED
+Tap on id: oferta-web... COMPLETED
+Take screenshot 15-oferta-web... COMPLETED
+Tap on id: cerrar... COMPLETED
+Tap on "Calcular"... COMPLETED
+Assert that "Gastos fijos al mes" is visible... COMPLETED
+Take screenshot 16-calcular... COMPLETED
+Tap on "Subir precio del platillo"... COMPLETED
+Take screenshot 17-calcular-100... COMPLETED
+Tap on "Litro"... COMPLETED
+Take screenshot 18-litro... COMPLETED
+Tap on "Reparación"... COMPLETED
+Take screenshot 19-reparacion... COMPLETED
+Tap on "Dirigir"... COMPLETED
+Assert that "Hablar con Jarvis" is visible... COMPLETED
+Take screenshot 20-dirigir... COMPLETED
+Tap on "Hoy"... COMPLETED
+Tap on id: anotar... COMPLETED
+Assert that "Cómo quedó" is visible... COMPLETED
+Take screenshot 21-anotar... COMPLETED
+Tap on "Guardar"... COMPLETED
+Assert that "Escribe el nombre del negocio." is visible... COMPLETED
+Tap on id: negocio... COMPLETED
+Input text Taller de prueba... COMPLETED
+Take screenshot 22-teclado... COMPLETED
+Tap on "Guardar"... COMPLETED
+Assert that ".*1 de 10.*" is visible... COMPLETED
+Tap on id: anotar... COMPLETED
+Tap on "Cobro"... COMPLETED
+Tap on id: negocio... COMPLETED
+Input text Fonda de prueba... COMPLETED
+Press Enter key... COMPLETED
+Take screenshot 23-cobro... COMPLETED
+Tap on "Guardar"... COMPLETED
+Assert that ".*\$199, cobrado.*" is visible... COMPLETED
+Take screenshot 24-hoy-con-cobro... COMPLETED
+Tap on "Calcular"... COMPLETED
+Tap on "Días que abre al mes"... FAILED
+
+Element not found: Text matching regex: Días que abre al mes
+
+Element with Text matching regex: Días que abre al mes not found. Check the UI hierarchy in debug artifacts to verify if the element exists.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state.
+- This could be a real regression that needs to be addressed.
+
+==== Debug output (logs & screenshots) ====
+
+/tmp/vistas/reporte-1-recorrido/2026-12-31_230924

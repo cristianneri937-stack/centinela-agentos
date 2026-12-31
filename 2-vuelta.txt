@@ -1,0 +1,13 @@
+Running on iPhone 17 Pro - iOS 26.5 - 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F
+ > Flow 2-vuelta
+Repeat 3 times...
+  Tap on id: anotar... COMPLETED
+  Assert that "Cómo quedó" is visible... COMPLETED
+  Tap on id: negocio... COMPLETED
+  Input text Otro negocio... COMPLETED
+  Tap on "Guardar"... COMPLETED
+  Assert that ".*de 10.*" is visible... COMPLETED
+Repeat 3 times... COMPLETED
+Tap on "Ya quedó"... COMPLETED
+Assert that ".*Paso 3 de 5.*" is visible... COMPLETED
+Take screenshot 30-tres-vueltas... COMPLETED

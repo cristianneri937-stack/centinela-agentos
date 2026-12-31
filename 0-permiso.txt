@@ -1,0 +1,4 @@
+Running on iPhone 17 Pro - iOS 26.5 - 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F
+ > Flow 0-permiso
+Run flow when "OK|Permitir|Allow" is visible...
+Run flow when "OK|Permitir|Allow" is visible... SKIPPED
