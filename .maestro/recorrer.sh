@@ -17,6 +17,9 @@ c.sort(); print(c[-1][2]); print(c[-1][:2],file=sys.stderr)")
 xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b | tail -2
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$UDID" "$APP" || exit 1
+# Recién encendido, el simulador satura la máquina y pierde toques: se espera a que se calme
+carga() { sysctl -n vm.loadavg | awk '{print int($2)}'; }
+for _ in $(seq 1 60); do [ "$(carga)" -lt 50 ] && break; sleep 10; done; echo "Carga al empezar: $(carga)"
 rostro() { xcrun simctl spawn "$UDID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match; }
 xcrun simctl spawn "$UDID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1
 xcrun simctl spawn "$UDID" notifyutil -p com.apple.BiometricKit.enrollmentChanged
@@ -25,11 +28,10 @@ correr() { maestro --device "$UDID" test --test-output-dir "$V/reporte-$1" ".mae
 
 xcrun simctl launch "$UDID" $ID; sleep 3; foto 00-permiso
 correr 0-permiso; sleep 2; foto 01-entrada
-rostro; sleep 4
+rostro; sleep 4; rostro; sleep 4
 foto 02-hoy
 cd "$GITHUB_WORKSPACE" 2>/dev/null || true
 FALLO=0
-( for _ in $(seq 1 25); do rostro; sleep 4; done ) >/dev/null 2>&1 &
 correr 1-recorrido || FALLO=1
 find "$V/reporte-1-recorrido" -name "*.png" -exec cp {} "$V/" \;
 foto 90-final
