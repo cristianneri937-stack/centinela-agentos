@@ -71,6 +71,7 @@ appId: com.centinelastechnology.agentos
 - assertVisible: '.*\$199, cobrado.*'
 - takeScreenshot: 24-hoy-con-cobro
 - tapOn: 'Calcular'
+- tapOn: 'Platillo'
 - tapOn: 'Días que abre al mes'
 - takeScreenshot: 26-calcular-teclado
 - hideKeyboard:
