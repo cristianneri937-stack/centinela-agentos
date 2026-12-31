@@ -1,0 +1,23 @@
+name: Revisar la app
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Tipos
+        run: npx tsc --noEmit
+      - name: Versiones compatibles
+        run: npx expo install --check
+      - name: Armar el paquete para iPhone
+        run: npx expo export --platform ios --output-dir /tmp/salida
