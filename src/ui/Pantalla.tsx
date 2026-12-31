@@ -1,16 +1,32 @@
-import type { ReactNode } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Texto } from './Texto';
 import { FONDO, C } from './tema';
 
+/**
+ * Acomodar la pantalla al teclado solo cuando está a la vista. Si lo hace debajo de una hoja,
+ * al cerrarla queda recorrida y los botones dejan de responder.
+ */
+function useTeclado(usa: boolean): boolean {
+  const [oye, setOye] = useState(false);
+  useFocusEffect(useCallback(() => {
+    if (!usa) return;
+    const t = setTimeout(() => setOye(true), 700);
+    return () => { clearTimeout(t); setOye(false); };
+  }, [usa]));
+  return usa && oye;
+}
+
 /** Fondo de laca y desplazamiento nativo. iOS acomoda solo el espacio de arriba y el de la barra de abajo. */
-export function Pantalla({ titulo, accion, children, fondo = FONDO }: { titulo?: string; accion?: ReactNode; children: ReactNode; fondo?: string }) {
+export function Pantalla({ titulo, accion, children, fondo = FONDO, teclado = false }: { titulo?: string; accion?: ReactNode; children: ReactNode; fondo?: string; teclado?: boolean }) {
+  const oye = useTeclado(teclado);
   return (
     <View style={[s.raiz, { backgroundImage: fondo }]}>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
-        automaticallyAdjustKeyboardInsets
+        automaticallyAdjustKeyboardInsets={oye}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         indicatorStyle="white"

@@ -72,7 +72,7 @@ export default function Calcular() {
   };
 
   return (
-    <Pantalla titulo="Calcular">
+    <Pantalla titulo="Calcular" teclado>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" accessibilityRole="radiogroup" contentContainerStyle={s.opciones}>
         {CALCULOS.map((x) => <Opcion key={x.id} texto={x.nombre} elegida={x.id === c.id} onPress={() => setId(x.id)} />)}
       </ScrollView>
