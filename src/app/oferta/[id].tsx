@@ -1,5 +1,4 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { pesos } from '@/datos/calculos';
@@ -17,8 +16,7 @@ export default function PantallaOferta() {
   const o = buscarOferta(id);
   if (!o) return <Redirect href="/vender" />;
   return (
-    <View style={[s.raiz, { paddingTop: margen.top + 6 }]}>
-      <StatusBar style="dark" />
+    <View style={s.raiz}>
       <View style={s.barra}>
         <Redondo papel testID="cerrar" icono="xmark" nombre="Cerrar" onPress={() => router.back()} />
         <Redondo papel icono="square.and.arrow.up" nombre="Compartir" onPress={() => void compartir(textoParaMandar(o))} />
@@ -59,7 +57,7 @@ export default function PantallaOferta() {
 }
 
 const s = StyleSheet.create({
-  raiz: { flex: 1, backgroundColor: C.papel },
+  raiz: { flex: 1, paddingTop: 16, backgroundColor: C.papel },
   barra: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16 },
   contenido: { paddingBottom: 20 },
   texto: { paddingHorizontal: 24, paddingTop: 18, gap: 6 },

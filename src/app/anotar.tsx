@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { leerNumero, pesos } from '@/datos/calculos';
 import { buscarOferta, OFERTAS, REGALO, type OfertaId } from '@/datos/ofertas';
 import { QUEDO, type Resultado } from '@/datos/registro';
@@ -13,6 +13,8 @@ import { C, FONDO, JOST } from '@/ui/tema';
 export default function Anotar() {
   const router = useRouter();
   const margen = useSafeAreaInsets();
+  // La hoja empieza debajo de la barra de estado; sin esto el teclado tapa el botón de guardar.
+  const sobreTeclado = (initialWindowMetrics?.insets.top ?? 0) + 16 - Math.max(margen.bottom, 16);
   const { anotar } = useAvance();
   const [cobro, setCobro] = useState(false);
   const [negocio, setNegocio] = useState('');
@@ -35,7 +37,7 @@ export default function Anotar() {
   };
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={[s.raiz, { backgroundImage: FONDO }]}>
+    <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={sobreTeclado} style={[s.raiz, { backgroundImage: FONDO }]}>
       <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={s.contenido}>
         <View style={s.barra}>
           <Texto v="pantalla" accessibilityRole="header">Anotar</Texto>

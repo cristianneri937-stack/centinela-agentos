@@ -1,7 +1,5 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { pesos } from '@/datos/calculos';
 import CODIGOS from '@/datos/codigos.json';
@@ -14,7 +12,6 @@ const DE: Record<OfertaId, { n: number; d: string }> = CODIGOS;
 
 export default function PantallaCodigo() {
   const router = useRouter();
-  const margen = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { id } = useLocalSearchParams<{ id: string }>();
   const o = buscarOferta(id);
@@ -22,8 +19,7 @@ export default function PantallaCodigo() {
   const q = DE[o.id];
   const lado = Math.min(320, width - 72);
   return (
-    <View style={[s.raiz, { paddingTop: margen.top + 6 }]}>
-      <StatusBar style="dark" />
+    <View style={s.raiz}>
       <View style={s.barra}><Redondo papel testID="cerrar" icono="xmark" nombre="Cerrar" onPress={() => router.back()} /></View>
       <View style={s.centro}>
         <Texto accessibilityRole="header" maxFontSizeMultiplier={1.2} style={s.titulo}>Apunta con la cámara de tu teléfono</Texto>
@@ -41,7 +37,7 @@ export default function PantallaCodigo() {
 }
 
 const s = StyleSheet.create({
-  raiz: { flex: 1, backgroundColor: C.papel },
+  raiz: { flex: 1, paddingTop: 16, backgroundColor: C.papel },
   barra: { flexDirection: 'row', paddingHorizontal: 16 },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 26, paddingHorizontal: 32, paddingBottom: 48 },
   titulo: { fontFamily: JOST.normal, fontSize: 34, lineHeight: 42, color: C.tinta, textAlign: 'center' },

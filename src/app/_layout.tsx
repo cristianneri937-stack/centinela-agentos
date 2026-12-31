@@ -13,8 +13,8 @@ export default function Raiz() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.laca } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="anotar" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="oferta/[id]" options={{ presentation: 'fullScreenModal', contentStyle: { backgroundColor: C.papel } }} />
-        <Stack.Screen name="codigo/[id]" options={{ presentation: 'fullScreenModal', animation: 'fade', contentStyle: { backgroundColor: C.papel } }} />
+        <Stack.Screen name="oferta/[id]" options={{ presentation: 'modal', contentStyle: { backgroundColor: C.papel } }} />
+        <Stack.Screen name="codigo/[id]" options={{ presentation: 'modal', contentStyle: { backgroundColor: C.papel } }} />
       </Stack>
       <Puerta />
     </ProveedorAvance>
