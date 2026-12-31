@@ -19,18 +19,22 @@ function useTeclado(usa: boolean): boolean {
   return usa && oye;
 }
 
-/** Fondo de laca y desplazamiento nativo. iOS acomoda solo el espacio de arriba y el de la barra de abajo. */
+/** Fondo de laca y desplazamiento nativo, con el espacio de la hora arriba y el de la barra abajo. */
 export function Pantalla({ titulo, accion, children, fondo = FONDO, teclado = false }: { titulo?: string; accion?: ReactNode; children: ReactNode; fondo?: string; teclado?: boolean }) {
   const oye = useTeclado(teclado);
+  // Los márgenes van a mano: con el ajuste automático de iOS, React Native a veces cree que la
+  // pantalla está 62 puntos más arriba y los botones chicos no responden hasta que se desliza.
+  const m = useSafeAreaInsets();
   return (
     <View style={[s.raiz, { backgroundImage: fondo }]}>
       <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
+        contentInsetAdjustmentBehavior="never"
+        scrollIndicatorInsets={{ top: m.top, bottom: m.bottom }}
         automaticallyAdjustKeyboardInsets={oye}
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         indicatorStyle="white"
-        contentContainerStyle={s.contenido}
+        contentContainerStyle={{ paddingTop: m.top + 10, paddingBottom: m.bottom + 28 }}
       >
         {titulo ? (
           <View style={s.encabezado}>
@@ -59,6 +63,5 @@ function Techo({ fondo }: { fondo: string }) {
 const s = StyleSheet.create({
   techo: { position: 'absolute', top: 0, left: 0, right: 0, overflow: 'hidden' },
   raiz: { flex: 1, backgroundColor: C.laca },
-  contenido: { paddingTop: 10, paddingBottom: 28 },
   encabezado: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 24, minHeight: 46 },
 });

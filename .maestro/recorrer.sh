@@ -34,6 +34,9 @@ find "$V/reporte-1-recorrido" -name "*.png" -exec cp {} "$V/" \;
 foto 90-final
 # Al reabrir, lo anotado sigue ahí y vuelve a pedir Face ID
 xcrun simctl terminate "$UDID" $ID; xcrun simctl launch "$UDID" $ID; sleep 3; foto 91-reabre; sleep 3; rostro; sleep 3; foto 92-guardado
+# Otra vuelta corta: los botones responden después de cerrar una hoja con teclado
+sleep 1; correr 2-vuelta || FALLO=1
+find "$V/reporte-2-vuelta" -name "*.png" -exec cp {} "$V/" \;
 # Selector de apps cubierto
 xcrun simctl launch "$UDID" com.apple.Preferences; sleep 2; xcrun simctl launch "$UDID" $ID; sleep 1; foto 93-regresa
 xcrun simctl spawn "$UDID" log show --last 6m --predicate 'process == "CENTINELAAgentOS"' --style compact 2>/dev/null | grep -iE "error|exception|fatal" | grep -v XCTElementQuery | head -60 > "$V/registro.txt"

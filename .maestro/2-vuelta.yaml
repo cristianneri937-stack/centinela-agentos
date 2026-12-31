@@ -1,0 +1,14 @@
+appId: com.centinelastechnology.agentos
+---
+- repeat:
+    times: 3
+    commands:
+      - tapOn: { id: 'anotar' }
+      - assertVisible: 'Cómo quedó'
+      - tapOn: { id: 'negocio' }
+      - inputText: 'Otro negocio'
+      - tapOn: 'Guardar'
+      - assertVisible: '.*de 10.*'
+- tapOn: 'Ya quedó'
+- assertVisible: '.*Paso 3 de 5.*'
+- takeScreenshot: 30-tres-vueltas
