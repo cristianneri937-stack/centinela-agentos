@@ -3,7 +3,7 @@
 set -uo pipefail
 export PATH="$PATH:$HOME/.maestro/bin"
 V=/tmp/vistas; mkdir -p "$V"
-APP=$(ls -d /tmp/dd/Build/Products/Release-iphonesimulator/*.app | head -1)
+APP=$(ls -d /tmp/app/*.app | head -1)
 ID=com.centinelastechnology.agentos
 UDID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
@@ -14,10 +14,7 @@ for r,l in d.items():
     for x in l:
         if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']: c.append((v,x['name'],x['udid']))
 c.sort(); print(c[-1][2]); print(c[-1][:2],file=sys.stderr)")
-xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
-xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array es-MX
-xcrun simctl spawn "$UDID" defaults write -g AppleLocale -string es_MX
-xcrun simctl shutdown "$UDID"; xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b | tail -2
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$UDID" "$APP" || exit 1
 rostro() { xcrun simctl spawn "$UDID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match; }
@@ -35,13 +32,14 @@ if command -v ffmpeg >/dev/null; then ffmpeg -loglevel error -y -i /tmp/entrada.
 cd "$GITHUB_WORKSPACE" 2>/dev/null || true
 FALLO=0
 correr 1-recorrido || FALLO=1
+find "$V/reporte-1-recorrido" -name "*.png" -exec cp {} "$V/" \;
 foto 90-final
 # Al reabrir, lo anotado sigue ahí y vuelve a pedir Face ID
-xcrun simctl terminate "$UDID" $ID; xcrun simctl launch "$UDID" $ID; sleep 3; foto 91-reabre; rostro; sleep 3; foto 92-guardado
+xcrun simctl terminate "$UDID" $ID; xcrun simctl launch "$UDID" $ID; sleep 3; foto 91-reabre; sleep 3; rostro; sleep 3; foto 92-guardado
 # Selector de apps cubierto
 xcrun simctl launch "$UDID" com.apple.Preferences; sleep 2; xcrun simctl launch "$UDID" $ID; sleep 1; foto 93-regresa
-xcrun simctl spawn "$UDID" log show --last 6m --predicate 'process == "CENTINELAAgentOS"' --style compact 2>/dev/null | grep -iE "error|exception|fatal" | head -60 > "$V/registro.txt"
+xcrun simctl spawn "$UDID" log show --last 6m --predicate 'process == "CENTINELAAgentOS"' --style compact 2>/dev/null | grep -iE "error|exception|fatal" | grep -v XCTElementQuery | head -60 > "$V/registro.txt"
 find "$V" -name '*.png' -size +0 | while read -r f; do sips -Z 1100 "$f" >/dev/null 2>&1; done
-find "$HOME/.maestro/tests" -name '*.png' -exec cp {} "$V/" \; 2>/dev/null
+rm -rf "$V"/reporte-*/*/*/logs
 ls -la "$V"
 exit $FALLO

@@ -22,6 +22,12 @@ jobs:
         run: npx tsc --noEmit
       - name: Pruebas de las cuentas
         run: node --test tests/*.test.ts
+      - name: Nombre de la letra
+        run: |
+          for f in node_modules/@expo-google-fonts/jost/{300Light,400Regular,500Medium}/*.ttf; do
+            n=$(fc-scan --format '%{postscriptname}' "$f"); echo "$n"
+            grep -q "'$n'" src/ui/tema.ts || { echo "::error::$n no está en tema.ts"; exit 1; }
+          done
       - name: Versiones compatibles
         run: npx expo install --check
       - name: Armar el paquete para iPhone
@@ -50,14 +56,28 @@ jobs:
           xcodebuild -version
           xcrun simctl list devices available | grep -i iphone | tail -20
       - run: npm install --no-audit --no-fund
+      - name: Compilación guardada
+        id: guardada
+        uses: actions/cache@v4
+        with:
+          path: /tmp/app
+          key: app-${{ runner.os }}-${{ hashFiles('package.json', 'app.json', 'assets/icon.png', 'assets/marca.png') }}
+      - name: Solo cambió el código
+        if: steps.guardada.outputs.cache-hit == 'true'
+        run: |
+          APP=$(ls -d /tmp/app/*.app)
+          npx expo export:embed --platform ios --dev false --reset-cache --entry-file node_modules/expo-router/entry.js --bundle-output "$APP/main.jsbundle" --assets-dest "$APP"
+          ls -la "$APP/main.jsbundle"
       - name: Proyecto de iOS
+        if: steps.guardada.outputs.cache-hit != 'true'
         run: npx expo prebuild --platform ios --no-install && cd ios && pod install
       - name: Compilar para el simulador
+        if: steps.guardada.outputs.cache-hit != 'true'
         run: |
           set -o pipefail
           cd ios
           xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > /tmp/xcode.log 2>&1 || { grep -E "error:|fatal" /tmp/xcode.log | head -40; tail -40 /tmp/xcode.log; exit 1; }
-          ls /tmp/dd/Build/Products/Release-iphonesimulator | grep app$
+          mkdir -p /tmp/app && cp -R /tmp/dd/Build/Products/Release-iphonesimulator/*.app /tmp/app/
       - name: Instalar Maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - name: Recorrer la app
