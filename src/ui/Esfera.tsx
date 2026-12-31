@@ -68,7 +68,7 @@ export const Esfera = memo(function Esfera({ lado, metaCobros, cobros, metaPlati
 });
 
 const s = StyleSheet.create({
-  centro: { alignItems: 'center', justifyContent: 'center', paddingTop: 6 },
-  numero: { fontFamily: JOST.fina, fontSize: 92, lineHeight: 96, color: C.blanco },
-  de: { color: C.lumen, marginTop: -4 },
+  centro: { alignItems: 'center', justifyContent: 'center' },
+  numero: { fontFamily: JOST.fina, fontSize: 92, lineHeight: 124, color: C.blanco },
+  de: { color: C.lumen, marginTop: -18 },
 });

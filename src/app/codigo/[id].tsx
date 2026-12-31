@@ -44,10 +44,10 @@ const s = StyleSheet.create({
   raiz: { flex: 1, backgroundColor: C.papel },
   barra: { flexDirection: 'row', paddingHorizontal: 16 },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 26, paddingHorizontal: 32, paddingBottom: 48 },
-  titulo: { fontFamily: JOST.normal, fontSize: 34, lineHeight: 40, color: C.tinta, textAlign: 'center' },
+  titulo: { fontFamily: JOST.normal, fontSize: 34, lineHeight: 42, color: C.tinta, textAlign: 'center' },
   cuadro: { borderRadius: 34, borderCurve: 'continuous', backgroundColor: C.blanco, alignItems: 'center', justifyContent: 'center' },
   datos: { alignItems: 'center', gap: 4 },
   nombre: { color: C.tinta, textAlign: 'center' },
-  precio: { fontFamily: JOST.normal, fontSize: 40, lineHeight: 46, color: C.tinta },
+  precio: { fontFamily: JOST.normal, fontSize: 40, lineHeight: 54, color: C.tinta },
   nota: { color: C.tintaSuave, textAlign: 'center' },
 });

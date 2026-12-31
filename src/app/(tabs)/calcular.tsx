@@ -92,7 +92,7 @@ export default function Calcular() {
 const s = StyleSheet.create({
   opciones: { gap: 8, paddingHorizontal: 24, paddingTop: 12 },
   resultado: { paddingHorizontal: 24, paddingTop: 22 },
-  grande: { fontFamily: JOST.fina, fontSize: 104, lineHeight: 112, color: C.lumen },
+  grande: { fontFamily: JOST.fina, fontSize: 104, lineHeight: 140, marginTop: -14, marginBottom: -20, color: C.lumen },
   alerta: { color: C.coral },
   frase: { fontSize: 19, lineHeight: 26, color: C.blanco },
   campos: { marginTop: 22, marginHorizontal: 24 },

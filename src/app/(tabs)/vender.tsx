@@ -12,7 +12,7 @@ export default function Vender() {
   const router = useRouter();
   return (
     <Pantalla titulo="Vender">
-      <Tocable testID="regalo" onPress={() => router.push(`/oferta/${REGALO.id}`)} style={s.regalo}>
+      <Tocable testID="regalo" accessibilityLabel="Empieza regalando. La hoja de corte de caja no cuesta y abre la plática." onPress={() => router.push(`/oferta/${REGALO.id}`)} style={s.regalo}>
         <View style={s.crece}>
           <Texto v="tarjeta">Empieza regalando</Texto>
           <Texto style={s.oscuro}>La hoja de corte de caja no cuesta y abre la plática.</Texto>

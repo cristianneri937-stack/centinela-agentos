@@ -33,7 +33,7 @@ export default function Dirigir() {
         </View>
         <Boton alto={52} tipo="laca" texto="Abrir Jarvis" onPress={() => void abrirAfuera(DESTINOS.jarvis)} />
       </View>
-      <Tocable accessibilityRole="link" onPress={() => void abrirAfuera(DESTINOS.agentos)} style={s.agentos}>
+      <Tocable accessibilityRole="link" accessibilityLabel="Abrir AgentOS. Órdenes, dinero y freno" onPress={() => void abrirAfuera(DESTINOS.agentos)} style={s.agentos}>
         <View style={s.crece}>
           <Texto v="numero" style={s.nombreAgentos}>Abrir AgentOS</Texto>
           <Texto>Órdenes, dinero y freno</Texto>
@@ -42,7 +42,7 @@ export default function Dirigir() {
       </Tocable>
       <View style={s.lista}>
         {LISTA.map((x, i) => (
-          <Tocable key={x.nombre} accessibilityRole="link" onPress={() => void ('aqui' in x ? abrirAqui(x.url) : abrirAfuera(x.url))} style={[s.fila, i > 0 && s.raya]}>
+          <Tocable key={x.nombre} accessibilityRole="link" accessibilityLabel={`${x.nombre}. ${x.detalle}`} onPress={() => void ('aqui' in x ? abrirAqui(x.url) : abrirAfuera(x.url))} style={[s.fila, i > 0 && s.raya]}>
             <View style={s.crece}>
               <Texto v="fila">{x.nombre}</Texto>
               <Texto v="chico">{x.detalle}</Texto>

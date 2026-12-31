@@ -2,9 +2,9 @@ import { StyleSheet, Text, type TextProps } from 'react-native';
 import { C, JOST } from './tema';
 
 const s = StyleSheet.create({
-  pantalla: { fontFamily: JOST.normal, fontSize: 32, lineHeight: 38, color: C.blanco },
-  tarjeta: { fontFamily: JOST.media, fontSize: 23, lineHeight: 28, color: C.tinta },
-  numero: { fontFamily: JOST.normal, fontSize: 23, lineHeight: 28, color: C.blanco, fontVariant: ['tabular-nums'] },
+  pantalla: { fontFamily: JOST.normal, fontSize: 32, lineHeight: 42, color: C.blanco },
+  tarjeta: { fontFamily: JOST.media, fontSize: 23, lineHeight: 30, color: C.tinta },
+  numero: { fontFamily: JOST.normal, fontSize: 23, lineHeight: 30, color: C.blanco, fontVariant: ['tabular-nums'] },
   fila: { fontSize: 18, lineHeight: 24, fontWeight: '600', color: C.blanco },
   cuerpo: { fontSize: 16, lineHeight: 22, color: C.suave },
   chico: { fontSize: 14, lineHeight: 19, color: C.suave },
