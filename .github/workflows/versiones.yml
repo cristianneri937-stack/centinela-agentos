@@ -1,0 +1,19 @@
+name: Versiones
+on:
+  push:
+    branches: [diseno]
+    paths: ['.github/workflows/versiones.yml']
+permissions:
+  contents: read
+jobs:
+  versiones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: npx expo install expo-router react-native-screens expo-linking expo-constants expo-symbols expo-haptics expo-glass-effect expo-font expo-sqlite expo-splash-screen expo-linear-gradient expo-clipboard react-native-svg react-native-reanimated react-native-worklets react-native-gesture-handler @expo-google-fonts/jost
+      - run: cat package.json && ls node_modules/@expo-google-fonts/jost && ls node_modules/@expo-google-fonts/jost/400Regular
+      - run: npx expo-doctor || true
