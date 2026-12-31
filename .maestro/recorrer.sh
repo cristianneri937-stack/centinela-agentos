@@ -25,10 +25,8 @@ correr() { maestro --device "$UDID" test --test-output-dir "$V/reporte-$1" ".mae
 
 xcrun simctl launch "$UDID" $ID; sleep 3; foto 00-permiso
 correr 0-permiso; sleep 2; foto 01-entrada
-xcrun simctl io "$UDID" recordVideo --codec h264 --force /tmp/entrada.mov & R=$!; sleep 2
-rostro; sleep 3; kill -INT $R; wait $R 2>/dev/null
+rostro; sleep 4
 foto 02-hoy
-if command -v ffmpeg >/dev/null; then ffmpeg -loglevel error -y -i /tmp/entrada.mov -vf "fps=12,scale=240:-1,tile=8x4" -frames:v 1 "$V/02-entrada-cuadros.png" || true; fi
 cd "$GITHUB_WORKSPACE" 2>/dev/null || true
 FALLO=0
 correr 1-recorrido || FALLO=1
