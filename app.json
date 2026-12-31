@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "CENTINELA AgentOS",
+    "slug": "centinela-agentos",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#00352d",
+    "platforms": ["ios"],
+    "ios": {
+      "bundleIdentifier": "com.centinelastechnology.agentos",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDisplayName": "CENTINELA",
+        "CFBundleDevelopmentRegion": "es",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      ["expo-local-authentication", { "faceIDPermission": "Face ID confirma que eres tú antes de abrir CENTINELA." }]
+    ]
+  }
+}
