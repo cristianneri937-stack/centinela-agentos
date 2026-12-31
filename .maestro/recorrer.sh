@@ -29,6 +29,7 @@ rostro; sleep 4
 foto 02-hoy
 cd "$GITHUB_WORKSPACE" 2>/dev/null || true
 FALLO=0
+( for _ in $(seq 1 25); do rostro; sleep 4; done ) >/dev/null 2>&1 &
 correr 1-recorrido || FALLO=1
 find "$V/reporte-1-recorrido" -name "*.png" -exec cp {} "$V/" \;
 foto 90-final

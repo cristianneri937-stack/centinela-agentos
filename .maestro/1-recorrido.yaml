@@ -1,5 +1,11 @@
 appId: com.centinelastechnology.agentos
 ---
+# El Face ID simulado a veces llega antes de que la app lo pida
+- runFlow:
+    when: { visible: 'Entrar con Face ID' }
+    commands:
+      - tapOn: 'Entrar con Face ID'
+- extendedWaitUntil: { visible: 'Sube los archivos', timeout: 60000 }
 - assertVisible: 'Sube los archivos'
 - tapOn: 'Ya quedó'
 - assertVisible: 'Activa la transferencia'
