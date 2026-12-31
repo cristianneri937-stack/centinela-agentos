@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState, type ComponentRef } from 'react';
 import { Alert, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { pesos } from '@/datos/calculos';
 import { faseDe, fechaCorta, fechaLarga, saludo } from '@/datos/metas';
@@ -20,7 +20,7 @@ export default function Hoy() {
   const { width } = useWindowDimensions();
   const { notas, paso, cobros, platicas, dinero, borrar, moverPaso } = useAvance();
   const [ahora, setAhora] = useState(() => new Date());
-  const caja = useRef<View>(null);
+  const caja = useRef<ComponentRef<typeof View>>(null);
   const lado = Math.min(LADO_ESFERA, width - 56);
 
   const medir = useCallback(() => {
