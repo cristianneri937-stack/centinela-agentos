@@ -1,0 +1,7 @@
+appId: com.centinelastechnology.agentos
+---
+- runFlow:
+    when:
+      visible: 'OK|Permitir|Allow'
+    commands:
+      - tapOn: 'OK|Permitir|Allow'

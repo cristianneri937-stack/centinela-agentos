@@ -1,0 +1,68 @@
+appId: com.centinelastechnology.agentos
+---
+- assertVisible: 'Sube los archivos'
+- tapOn: 'Ya quedó'
+- assertVisible: 'Activa la transferencia'
+- takeScreenshot: /tmp/vistas/10-hoy-paso2
+- tapOn: 'Vender'
+- assertVisible: 'Empieza regalando'
+- takeScreenshot: /tmp/vistas/11-vender
+- tapOn:
+    id: 'oferta-fonda'
+- assertVisible: 'Mandar por WhatsApp'
+- takeScreenshot: /tmp/vistas/12-oferta-fonda
+- tapOn: 'Enseñar código'
+- assertVisible: 'Apunta con la cámara de tu teléfono'
+- takeScreenshot: /tmp/vistas/13-codigo
+- tapOn:
+    id: 'cerrar'
+- tapOn:
+    id: 'cerrar'
+- tapOn:
+    id: 'oferta-paquete'
+- takeScreenshot: /tmp/vistas/14-oferta-paquete
+- tapOn:
+    id: 'cerrar'
+- tapOn:
+    id: 'oferta-web'
+- takeScreenshot: /tmp/vistas/15-oferta-web
+- tapOn:
+    id: 'cerrar'
+- tapOn: 'Calcular'
+- assertVisible: 'Gastos fijos al mes'
+- takeScreenshot: /tmp/vistas/16-calcular
+- tapOn: 'Subir precio del platillo'
+- takeScreenshot: /tmp/vistas/17-calcular-100
+- tapOn: 'Litro'
+- takeScreenshot: /tmp/vistas/18-litro
+- tapOn: 'Reparación'
+- takeScreenshot: /tmp/vistas/19-reparacion
+- tapOn: 'Dirigir'
+- assertVisible: 'Hablar con Jarvis'
+- takeScreenshot: /tmp/vistas/20-dirigir
+- tapOn: 'Hoy'
+- tapOn:
+    id: 'anotar'
+- assertVisible: 'Cómo quedó'
+- takeScreenshot: /tmp/vistas/21-anotar
+- tapOn: 'Guardar'
+- assertVisible: 'Escribe el nombre del negocio.'
+- tapOn:
+    id: 'negocio'
+- inputText: 'Taller de prueba'
+- takeScreenshot: /tmp/vistas/22-teclado
+- tapOn: 'Guardar'
+- assertVisible: '1 de 10'
+- tapOn:
+    id: 'anotar'
+- tapOn: 'Cobro'
+- tapOn:
+    id: 'negocio'
+- inputText: 'Fonda de prueba'
+- pressKey: Enter
+- takeScreenshot: /tmp/vistas/23-cobro
+- tapOn: 'Guardar'
+- assertVisible: '\$199'
+- takeScreenshot: /tmp/vistas/24-hoy-con-cobro
+- scroll
+- takeScreenshot: /tmp/vistas/25-hoy-abajo

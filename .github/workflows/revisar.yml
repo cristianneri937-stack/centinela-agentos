@@ -1,10 +1,13 @@
 name: Revisar la app
 on:
   push:
-    branches: [main]
+    branches: [main, diseno]
   workflow_dispatch: {}
 permissions:
   contents: read
+concurrency:
+  group: revisar-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   revisar:
     runs-on: ubuntu-latest
@@ -17,7 +20,53 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Tipos
         run: npx tsc --noEmit
+      - name: Pruebas de las cuentas
+        run: node --test tests/*.test.ts
       - name: Versiones compatibles
         run: npx expo install --check
       - name: Armar el paquete para iPhone
         run: npx expo export --platform ios --output-dir /tmp/salida
+
+  iphone:
+    needs: revisar
+    if: github.ref == 'refs/heads/diseno'
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      MAESTRO_CLI_NO_ANALYTICS: '1'
+      EXPO_NO_TELEMETRY: '1'
+      LANG: en_US.UTF-8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Xcode más reciente
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          xcrun simctl list devices available | grep -i iphone | tail -20
+      - run: npm install --no-audit --no-fund
+      - name: Proyecto de iOS
+        run: npx expo prebuild --platform ios --no-install && cd ios && pod install
+      - name: Compilar para el simulador
+        run: |
+          set -o pipefail
+          cd ios
+          xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > /tmp/xcode.log 2>&1 || { grep -E "error:|fatal" /tmp/xcode.log | head -40; tail -40 /tmp/xcode.log; exit 1; }
+          ls /tmp/dd/Build/Products/Release-iphonesimulator | grep app$
+      - name: Instalar Maestro
+        run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+      - name: Recorrer la app
+        run: bash .maestro/recorrer.sh
+      - name: Guardar las vistas
+        if: always()
+        run: |
+          mkdir -p /tmp/vistas && cd /tmp/vistas
+          git init -q -b vistas .
+          git config user.name "Vistas" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Vistas de ${GITHUB_SHA::7}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" vistas

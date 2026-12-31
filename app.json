@@ -2,7 +2,8 @@
   "expo": {
     "name": "CENTINELA AgentOS",
     "slug": "centinela-agentos",
-    "version": "1.0.0",
+    "scheme": "centinela",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -14,10 +15,24 @@
       "infoPlist": {
         "CFBundleDisplayName": "CENTINELA",
         "CFBundleDevelopmentRegion": "es",
+        "CFBundleLocalizations": ["es"],
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "node_modules/@expo-google-fonts/jost/300Light/Jost_300Light.ttf",
+            "node_modules/@expo-google-fonts/jost/400Regular/Jost_400Regular.ttf",
+            "node_modules/@expo-google-fonts/jost/500Medium/Jost_500Medium.ttf"
+          ]
+        }
+      ],
+      ["expo-splash-screen", { "backgroundColor": "#00352d", "image": "./assets/marca.png", "imageWidth": 176 }],
       ["expo-local-authentication", { "faceIDPermission": "Face ID confirma que eres tú antes de abrir CENTINELA." }]
     ]
   }
