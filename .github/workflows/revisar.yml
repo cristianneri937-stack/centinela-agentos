@@ -42,6 +42,7 @@ jobs:
       contents: write
     env:
       MAESTRO_CLI_NO_ANALYTICS: '1'
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: '420000'
       EXPO_NO_TELEMETRY: '1'
       LANG: en_US.UTF-8
     steps:
@@ -58,7 +59,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Compilación guardada
         id: guardada
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: /tmp/app
           key: app-${{ runner.os }}-${{ hashFiles('package.json', 'app.json', 'assets/icon.png', 'assets/marca.png') }}
@@ -78,6 +79,12 @@ jobs:
           cd ios
           xcodebuild -workspace *.xcworkspace -scheme "$(basename *.xcworkspace .xcworkspace)" -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO > /tmp/xcode.log 2>&1 || { grep -E "error:|fatal" /tmp/xcode.log | head -40; tail -40 /tmp/xcode.log; exit 1; }
           mkdir -p /tmp/app && cp -R /tmp/dd/Build/Products/Release-iphonesimulator/*.app /tmp/app/
+      - name: Guardar la compilación
+        if: steps.guardada.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/app
+          key: ${{ steps.guardada.outputs.cache-primary-key }}
       - name: Instalar Maestro
         run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - name: Recorrer la app
